@@ -1,0 +1,23 @@
+services:
+  komari:
+    container_name: komari
+    image: ghcr.io/komari-monitor/komari:latest
+    restart: unless-stopped
+
+    ports:
+      - "8091:25774"
+
+    volumes:
+      - ./data:/app/data
+
+    environment:
+      ADMIN_USERNAME: admin
+      ADMIN_PASSWORD: admin
+
+    networks:
+      - portainer_net
+
+
+networks:
+  portainer_net:
+    external: true

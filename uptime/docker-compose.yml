@@ -1,0 +1,30 @@
+services:
+  uptime-kuma:
+    container_name: Uptime_K
+    image: louislam/uptime-kuma:latest
+    restart: unless-stopped
+
+    ports:
+      - "8092:3001"
+    volumes:
+      - /path/to/data:/app/data  # persistent storage
+    environment:
+      - TZ=UTC
+      - UMASK=0022  # Set your file permissions manually
+    networks:
+      - portainer_net
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:3001"]
+      interval: 30s
+      retries: 3
+      start_period: 10s
+      timeout: 5s
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+networks:
+  portainer_net:
+    external: true
